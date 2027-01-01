@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestro Wrapped ❤️ - 2026</title>
     <style>
-        /* REINICIO BÁSICO DE ESTILOS */
+        /* REINICIO BÁSICO */
         * {
             margin: 0;
             padding: 0;
@@ -14,37 +14,78 @@
         }
 
         body {
-            background-color: #121212;
+            background-color: #0d0d0d;
             color: #ffffff;
+            height: 100vh;
             display: flex;
             flex-direction: column;
+            justify-content: center;
             align-items: center;
-            padding: 20px;
-            gap: 25px; /* Espacio entre cada tarjeta */
+            overflow: hidden; /* Evita que la pantalla rebote hacia arriba/abajo */
         }
 
-        /* ESTILO GENERAL DE LAS TARJETAS */
-        .tarjeta {
+        /* BOTÓN FLOTANTE DE MÚSICA */
+        .btn-musica {
+            position: fixed;
+            top: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-musica:active {
+            transform: scale(0.95);
+        }
+
+        /* CONTENEDOR TIPO HISTORIAS DE INSTAGRAM */
+        .contenedor-historias {
             width: 100%;
-            max-width: 400px; /* Tamaño ideal para verlo desde el celular */
-            min-height: 520px;
-            border-radius: 24px;
+            max-width: 420px;
+            height: 85vh;
+            max-height: 700px;
+            display: flex;
+            overflow-x: auto; /* Permite deslizar hacia los lados */
+            scroll-snap-type: x mandatory; /* Efecto imán al soltar el dedo */
+            scroll-behavior: smooth;
+            gap: 15px;
+            padding: 0 20px;
+            scrollbar-width: none; /* Oculta barra de scroll en Firefox */
+        }
+
+        /* Oculta barra de scroll en Chrome/Safari */
+        .contenedor-historias::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* CADA TARJETA (HISTORIA) */
+        .tarjeta {
+            flex: 0 0 100%; /* Hace que cada tarjeta ocupe todo el ancho disponible */
+            scroll-snap-align: center; /* Centra la tarjeta automáticamente */
+            border-radius: 26px;
             padding: 35px 25px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
         }
 
-        /* COLORES DE FONDO PARA CADA TARJETA (DEGRADADOS) */
+        /* DEGRADADOS DE FONDO */
         .fondo-1 { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
         .fondo-2 { background: linear-gradient(135deg, #6a11cb, #2575fc); }
         .fondo-3 { background: linear-gradient(135deg, #11998e, #38ef7d); color: #121212; }
         .fondo-4 { background: linear-gradient(135deg, #f7971e, #ffd200); color: #121212; }
 
-        /* TEXTOS */
+        /* ESTILOS DE TEXTO */
         .etiqueta {
-            font-size: 13px;
+            font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 2px;
             font-weight: bold;
@@ -52,13 +93,13 @@
         }
 
         h1 {
-            font-size: 38px;
+            font-size: 36px;
             line-height: 1.1;
             margin: 15px 0;
         }
 
         .numero-grande {
-            font-size: 64px;
+            font-size: 68px;
             font-weight: 900;
             line-height: 1;
             margin: 10px 0;
@@ -69,74 +110,103 @@
             line-height: 1.5;
         }
 
-        /* LISTA DE TOPS (COMO EN SPOTIFY) */
         .lista-top {
             list-style: none;
-            margin-top: 15px;
+            margin-top: 10px;
         }
 
         .lista-top li {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: bold;
             padding: 10px 0;
             border-bottom: 1px solid rgba(0, 0, 0, 0.15);
         }
 
         .pie-tarjeta {
-            font-size: 12px;
-            opacity: 0.7;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0.8;
             text-align: center;
         }
     </style>
 </head>
 <body>
 
-    <!-- TARJETA 1: PORTADA -->
-    <section class="tarjeta fondo-1">
-        <span class="etiqueta">Resumen Especial • 2026</span>
-        <div>
-            <h1>Nuestro Wrapped ❤️</h1>
-            <p>Un pequeño recorrido por los mejores momentos que pasamos juntos este año.</p>
-        </div>
-        <span class="pie-tarjeta">Desliza hacia abajo ↓</span>
-    </section>
+    <!-- REPRODUCTOR DE AUDIO INVISIBLE -->
+    <audio id="miCancion" src="cancion.mp3" loop></audio>
 
-    <!-- TARJETA 2: EL TIEMPO JUNTOS -->
-    <section class="tarjeta fondo-2">
-        <span class="etiqueta">Tiempo de calidad</span>
-        <div>
-            <p>Desde que empezamos esta historia han pasado...</p>
-            <div class="numero-grande">365</div>
-            <p>días de risas, mensajes infinitos y aventuras inolvidables.</p>
-        </div>
-        <span class="pie-tarjeta">Y apenas estamos empezando</span>
-    </section>
+    <!-- BOTÓN PARA ACTIVAR/PAUSAR LA CANCIÓN -->
+    <button class="btn-musica" id="botonAudio" onclick="controlarMusica()">
+        ▶️ Reproducir nuestra canción
+    </button>
 
-    <!-- TARJETA 3: NUESTRO TOP 5 -->
-    <section class="tarjeta fondo-3">
-        <span class="etiqueta">Nuestros Favoritos</span>
-        <div>
-            <h1>Top 5 Momentos</h1>
-            <ul class="lista-top">
-                <li>1. Nuestra primera cita</li>
-                <li>2. Aquella salida improvisada</li>
-                <li>3. Ver películas hasta tarde</li>
-                <li>4. Comiendo nuestro plato favorito</li>
-                <li>5. Cada vez que nos reímos sin parar</li>
-            </ul>
-        </div>
-        <span class="pie-tarjeta">100% compatibles</span>
-    </section>
+    <!-- CARRUSEL HORIZONTAL -->
+    <main class="contenedor-historias">
 
-    <!-- TARJETA 4: MENSAJE FINAL -->
-    <section class="tarjeta fondo-4">
-        <span class="etiqueta">Para ti</span>
-        <div>
-            <h1>Gracias por este año</h1>
-            <p>Eres mi persona favorita. Aquí puedes escribirle una dedicatoria personalizada con tus propias palabras.</p>
-        </div>
-        <span class="pie-tarjeta">Hecho con código y mucho cariño</span>
-    </section>
+        <!-- HISTORIA 1 -->
+        <section class="tarjeta fondo-1">
+            <span class="etiqueta">1 / 4 • Resumen Especial</span>
+            <div>
+                <h1>Nuestro Wrapped ❤️</h1>
+                <p>Dale play arriba y desliza hacia la izquierda para ver nuestro resumen del año.</p>
+            </div>
+            <span class="pie-tarjeta">Desliza →</span>
+        </section>
+
+        <!-- HISTORIA 2 -->
+        <section class="tarjeta fondo-2">
+            <span class="etiqueta">2 / 4 • Tiempo Juntos</span>
+            <div>
+                <p>Desde que empezamos esta historia han pasado...</p>
+                <div class="numero-grande">365</div>
+                <p>días de risas, mensajes infinitos y momentos que no cambio por nada.</p>
+            </div>
+            <span class="pie-tarjeta">Desliza →</span>
+        </section>
+
+        <!-- HISTORIA 3 -->
+        <section class="tarjeta fondo-3">
+            <span class="etiqueta">3 / 4 • Nuestros Favoritos</span>
+            <div>
+                <h1>Top 5 Momentos</h1>
+                <ul class="lista-top">
+                    <li>1. Nuestra primera cita</li>
+                    <li>2. Aquella salida improvisada</li>
+                    <li>3. Ver películas hasta tarde</li>
+                    <li>4. Comiendo nuestro plato favorito</li>
+                    <li>5. Nuestras risas sin parar</li>
+                </ul>
+            </div>
+            <span class="pie-tarjeta">Desliza →</span>
+        </section>
+
+        <!-- HISTORIA 4 -->
+        <section class="tarjeta fondo-4">
+            <span class="etiqueta">4 / 4 • Para Ti</span>
+            <div>
+                <h1>Gracias por este año</h1>
+                <p>Eres mi persona favorita. Escribe aquí tu mensaje final personalizado para ella.</p>
+            </div>
+            <span class="pie-tarjeta">Hecho con código y mucho cariño ❤️</span>
+        </section>
+
+    </main>
+
+    <!-- PEQUEÑO SCRIPT PARA EL BOTÓN DE MÚSICA -->
+    <script>
+        const audio = document.getElementById("miCancion");
+        const boton = document.getElementById("botonAudio");
+
+        function controlarMusica() {
+            if (audio.paused) {
+                audio.play();
+                boton.textContent = "⏸️ Pausar canción";
+            } else {
+                audio.pause();
+                boton.textContent = "▶️ Reproducir nuestra canción";
+            }
+        }
+    </script>
 
 </body>
 </html>
