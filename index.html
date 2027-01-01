@@ -1,11 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>te amo</title>
+    <title>Nuestro Wrapped ❤️ - 2026</title>
+    <style>
+        /* REINICIO BÁSICO DE ESTILOS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            gap: 25px; /* Espacio entre cada tarjeta */
+        }
+
+        /* ESTILO GENERAL DE LAS TARJETAS */
+        .tarjeta {
+            width: 100%;
+            max-width: 400px; /* Tamaño ideal para verlo desde el celular */
+            min-height: 520px;
+            border-radius: 24px;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* COLORES DE FONDO PARA CADA TARJETA (DEGRADADOS) */
+        .fondo-1 { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+        .fondo-2 { background: linear-gradient(135deg, #6a11cb, #2575fc); }
+        .fondo-3 { background: linear-gradient(135deg, #11998e, #38ef7d); color: #121212; }
+        .fondo-4 { background: linear-gradient(135deg, #f7971e, #ffd200); color: #121212; }
+
+        /* TEXTOS */
+        .etiqueta {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            opacity: 0.85;
+        }
+
+        h1 {
+            font-size: 38px;
+            line-height: 1.1;
+            margin: 15px 0;
+        }
+
+        .numero-grande {
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1;
+            margin: 10px 0;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        /* LISTA DE TOPS (COMO EN SPOTIFY) */
+        .lista-top {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .lista-top li {
+            font-size: 20px;
+            font-weight: bold;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .pie-tarjeta {
+            font-size: 12px;
+            opacity: 0.7;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis hic, veritatis rerum blanditiis id laborum quos libero placeat modi quidem, nostrum voluptate obcaecati! Maxime dignissimos saepe, aliquam non odio quae.</p>
+
+    <!-- TARJETA 1: PORTADA -->
+    <section class="tarjeta fondo-1">
+        <span class="etiqueta">Resumen Especial • 2026</span>
+        <div>
+            <h1>Nuestro Wrapped ❤️</h1>
+            <p>Un pequeño recorrido por los mejores momentos que pasamos juntos este año.</p>
+        </div>
+        <span class="pie-tarjeta">Desliza hacia abajo ↓</span>
+    </section>
+
+    <!-- TARJETA 2: EL TIEMPO JUNTOS -->
+    <section class="tarjeta fondo-2">
+        <span class="etiqueta">Tiempo de calidad</span>
+        <div>
+            <p>Desde que empezamos esta historia han pasado...</p>
+            <div class="numero-grande">365</div>
+            <p>días de risas, mensajes infinitos y aventuras inolvidables.</p>
+        </div>
+        <span class="pie-tarjeta">Y apenas estamos empezando</span>
+    </section>
+
+    <!-- TARJETA 3: NUESTRO TOP 5 -->
+    <section class="tarjeta fondo-3">
+        <span class="etiqueta">Nuestros Favoritos</span>
+        <div>
+            <h1>Top 5 Momentos</h1>
+            <ul class="lista-top">
+                <li>1. Nuestra primera cita</li>
+                <li>2. Aquella salida improvisada</li>
+                <li>3. Ver películas hasta tarde</li>
+                <li>4. Comiendo nuestro plato favorito</li>
+                <li>5. Cada vez que nos reímos sin parar</li>
+            </ul>
+        </div>
+        <span class="pie-tarjeta">100% compatibles</span>
+    </section>
+
+    <!-- TARJETA 4: MENSAJE FINAL -->
+    <section class="tarjeta fondo-4">
+        <span class="etiqueta">Para ti</span>
+        <div>
+            <h1>Gracias por este año</h1>
+            <p>Eres mi persona favorita. Aquí puedes escribirle una dedicatoria personalizada con tus propias palabras.</p>
+        </div>
+        <span class="pie-tarjeta">Hecho con código y mucho cariño</span>
+    </section>
+
 </body>
 </html>
