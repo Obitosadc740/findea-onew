@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- BLOQUEO DE ZOOM EN NAVEGADORES MÓVILES -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Nuestro Wrapped ❤️ - 2026</title>
     <style>
         /* REINICIO BÁSICO */
@@ -11,23 +12,26 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent; /* Quita el destello azul al tocar en celular */
         }
 
-        body {
+        html, body {
             background-color: #0d0d0d;
             color: #ffffff;
-            height: 100vh;
+            height: 100dvh; /* Usa el alto real visible del celular sin que la barra de URL tape nada */
+            width: 100vw;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            overflow: hidden; /* Evita que la pantalla rebote hacia arriba/abajo */
+            overflow: hidden;
+            touch-action: pan-x; /* Permite solo deslizar horizontalmente y bloquea pellizcos de zoom */
         }
 
         /* BOTÓN FLOTANTE DE MÚSICA */
         .btn-musica {
             position: fixed;
-            top: 20px;
+            top: 18px;
             z-index: 100;
             background: rgba(255, 255, 255, 0.2);
             backdrop-filter: blur(10px);
@@ -49,32 +53,46 @@
         .contenedor-historias {
             width: 100%;
             max-width: 420px;
-            height: 85vh;
+            height: 82dvh;
             max-height: 700px;
+            margin-top: 35px;
             display: flex;
-            overflow-x: auto; /* Permite deslizar hacia los lados */
-            scroll-snap-type: x mandatory; /* Efecto imán al soltar el dedo */
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
             scroll-behavior: smooth;
             gap: 15px;
             padding: 0 20px;
-            scrollbar-width: none; /* Oculta barra de scroll en Firefox */
+            scrollbar-width: none;
+            touch-action: pan-x;
         }
 
-        /* Oculta barra de scroll en Chrome/Safari */
         .contenedor-historias::-webkit-scrollbar {
             display: none;
         }
 
         /* CADA TARJETA (HISTORIA) */
         .tarjeta {
-            flex: 0 0 100%; /* Hace que cada tarjeta ocupe todo el ancho disponible */
-            scroll-snap-align: center; /* Centra la tarjeta automáticamente */
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            scroll-snap-stop: always; /* Evita que al deslizar rápido se salte tarjetas */
             border-radius: 26px;
-            padding: 35px 25px;
+            padding: 28px 22px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            user-select: none; /* Evita seleccionar texto por accidente al deslizar */
+        }
+
+        /* ESTILO PARA LAS FOTOS DE LOS MOMENTOS */
+        .foto-momento {
+            width: 100%;
+            height: 270px;
+            object-fit: cover; /* Recorta la foto sin deformarla para que encaje perfecta */
+            border-radius: 18px;
+            margin: 12px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            pointer-events: none; /* Evita arrastrar la imagen como archivo al deslizar */
         }
 
         /* DEGRADADOS DE FONDO */
@@ -82,6 +100,11 @@
         .fondo-2 { background: linear-gradient(135deg, #6a11cb, #2575fc); }
         .fondo-3 { background: linear-gradient(135deg, #11998e, #38ef7d); color: #121212; }
         .fondo-4 { background: linear-gradient(135deg, #f7971e, #ffd200); color: #121212; }
+        .fondo-5 { background: linear-gradient(135deg, #ee0979, #ff6a00); }
+        .fondo-6 { background: linear-gradient(135deg, #4776e6, #8e54e9); }
+        .fondo-7 { background: linear-gradient(135deg, #00b09b, #96c93d); color: #121212; }
+        .fondo-8 { background: linear-gradient(135deg, #fc466b, #3f5efb); }
+        .fondo-9 { background: linear-gradient(135deg, #f12711, #f5af19); }
 
         /* ESTILOS DE TEXTO */
         .etiqueta {
@@ -93,9 +116,15 @@
         }
 
         h1 {
-            font-size: 36px;
+            font-size: 34px;
             line-height: 1.1;
-            margin: 15px 0;
+            margin: 12px 0;
+        }
+
+        h2 {
+            font-size: 26px;
+            line-height: 1.15;
+            margin-top: 6px;
         }
 
         .numero-grande {
@@ -106,8 +135,8 @@
         }
 
         p {
-            font-size: 18px;
-            line-height: 1.5;
+            font-size: 16px;
+            line-height: 1.45;
         }
 
         .lista-top {
@@ -116,9 +145,9 @@
         }
 
         .lista-top li {
-            font-size: 19px;
+            font-size: 18px;
             font-weight: bold;
-            padding: 10px 0;
+            padding: 9px 0;
             border-bottom: 1px solid rgba(0, 0, 0, 0.15);
         }
 
@@ -132,7 +161,7 @@
 </head>
 <body>
 
-    <!-- REPRODUCTOR DE AUDIO INVISIBLE -->
+    <!-- REPRODUCTOR DE AUDIO -->
     <audio id="miCancion" src="cancion.mp3" loop></audio>
 
     <!-- BOTÓN PARA ACTIVAR/PAUSAR LA CANCIÓN -->
@@ -143,19 +172,19 @@
     <!-- CARRUSEL HORIZONTAL -->
     <main class="contenedor-historias">
 
-        <!-- HISTORIA 1 -->
+        <!-- HISTORIA 1: PORTADA -->
         <section class="tarjeta fondo-1">
-            <span class="etiqueta">1 / 4 • Resumen Especial</span>
+            <span class="etiqueta">1 / 9 • Resumen Especial</span>
             <div>
                 <h1>Nuestro Wrapped ❤️</h1>
-                <p>Dale play arriba y desliza hacia la izquierda para ver nuestro resumen del año.</p>
+                <p>Dale play arriba y desliza hacia la izquierda para revivir nuestros mejores momentos.</p>
             </div>
             <span class="pie-tarjeta">Desliza →</span>
         </section>
 
-        <!-- HISTORIA 2 -->
+        <!-- HISTORIA 2: TIEMPO JUNTOS -->
         <section class="tarjeta fondo-2">
-            <span class="etiqueta">2 / 4 • Tiempo Juntos</span>
+            <span class="etiqueta">2 / 9 • Tiempo Juntos</span>
             <div>
                 <p>Desde que empezamos esta historia han pasado...</p>
                 <div class="numero-grande">365</div>
@@ -164,9 +193,9 @@
             <span class="pie-tarjeta">Desliza →</span>
         </section>
 
-        <!-- HISTORIA 3 -->
+        <!-- HISTORIA 3: RESUMEN DEL TOP 5 -->
         <section class="tarjeta fondo-3">
-            <span class="etiqueta">3 / 4 • Nuestros Favoritos</span>
+            <span class="etiqueta">3 / 9 • Nuestros Favoritos</span>
             <div>
                 <h1>Top 5 Momentos</h1>
                 <ul class="lista-top">
@@ -177,12 +206,67 @@
                     <li>5. Nuestras risas sin parar</li>
                 </ul>
             </div>
+            <span class="pie-tarjeta">Desliza para ver las fotos →</span>
+        </section>
+
+        <!-- HISTORIA 4: FOTO MOMENTO #1 -->
+        <section class="tarjeta fondo-4">
+            <span class="etiqueta">4 / 9 • Momento #1</span>
+            <div>
+                <h2>Nuestra primera cita</h2>
+                <img src="img/momento1.jpg" alt="Momento 1" class="foto-momento">
+                <p>Escribe aquí una frase corta recordando qué pasó ese día.</p>
+            </div>
             <span class="pie-tarjeta">Desliza →</span>
         </section>
 
-        <!-- HISTORIA 4 -->
-        <section class="tarjeta fondo-4">
-            <span class="etiqueta">4 / 4 • Para Ti</span>
+        <!-- HISTORIA 5: FOTO MOMENTO #2 -->
+        <section class="tarjeta fondo-5">
+            <span class="etiqueta">5 / 9 • Momento #2</span>
+            <div>
+                <h2>Aquella salida improvisada</h2>
+                <img src="img/momento2.jpg" alt="Momento 2" class="foto-momento">
+                <p>Escribe aquí una frase corta recordando qué pasó ese día.</p>
+            </div>
+            <span class="pie-tarjeta">Desliza →</span>
+        </section>
+
+        <!-- HISTORIA 6: FOTO MOMENTO #3 -->
+        <section class="tarjeta fondo-6">
+            <span class="etiqueta">6 / 9 • Momento #3</span>
+            <div>
+                <h2>Ver películas hasta tarde</h2>
+                <img src="img/momento3.jpg" alt="Momento 3" class="foto-momento">
+                <p>Escribe aquí una frase corta recordando qué pasó ese día.</p>
+            </div>
+            <span class="pie-tarjeta">Desliza →</span>
+        </section>
+
+        <!-- HISTORIA 7: FOTO MOMENTO #4 -->
+        <section class="tarjeta fondo-7">
+            <span class="etiqueta">7 / 9 • Momento #4</span>
+            <div>
+                <h2>Comiendo nuestro plato favorito</h2>
+                <img src="img/momento4.jpg" alt="Momento 4" class="foto-momento">
+                <p>Escribe aquí una frase corta recordando qué pasó ese día.</p>
+            </div>
+            <span class="pie-tarjeta">Desliza →</span>
+        </section>
+
+        <!-- HISTORIA 8: FOTO MOMENTO #5 -->
+        <section class="tarjeta fondo-8">
+            <span class="etiqueta">8 / 9 • Momento #5</span>
+            <div>
+                <h2>Nuestras risas sin parar</h2>
+                <img src="img/momento5.jpg" alt="Momento 5" class="foto-momento">
+                <p>Escribe aquí una frase corta recordando qué pasó ese día.</p>
+            </div>
+            <span class="pie-tarjeta">Desliza →</span>
+        </section>
+
+        <!-- HISTORIA 9: MENSAJE FINAL -->
+        <section class="tarjeta fondo-9">
+            <span class="etiqueta">9 / 9 • Para Ti</span>
             <div>
                 <h1>Gracias por este año</h1>
                 <p>Eres mi persona favorita. Escribe aquí tu mensaje final personalizado para ella.</p>
@@ -192,7 +276,7 @@
 
     </main>
 
-    <!-- PEQUEÑO SCRIPT PARA EL BOTÓN DE MÚSICA -->
+    <!-- SCRIPT PARA EL BOTÓN DE MÚSICA -->
     <script>
         const audio = document.getElementById("miCancion");
         const boton = document.getElementById("botonAudio");
